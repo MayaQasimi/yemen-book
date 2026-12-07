@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Kuis Yaman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Reem+Kufi:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE festive booth game, same family as the Discover Yemen book
+   IDEA a ruby card lit by a qamariya window; answers are glass tiles
+   PICTURE the qamariya on top; on a win it glows and glass confetti falls
+   COLOUR night-indigo table, ruby card, warm paper, gold, stained-glass colours
+   TYPE Marcellus + Reem Kufi + Source Sans 3
+   LAYOUT one centred card, max 560px, fills a phone; same on tablet */
+:root{color-scheme:dark;--ruby:#7a1426;--gold:#d8ab55;--paper:#f8f0e3;--ink:#2b1e1b;--ok:#1f9a6a;--bad:#c8203a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(120% 90% at 50% 30%,#2a2752,#14132a 60%,#0b0a18);color:#f6ead6;font:17px/1.5 "Source Sans 3",system-ui,sans-serif;display:grid;place-items:center;padding:16px;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.card{position:relative;z-index:1;width:min(560px,100%);border-radius:18px;padding:34px 28px 30px;text-align:center;background:radial-gradient(90% 60% at 50% 0%,#a12037,var(--ruby) 55%,#3c0811);box-shadow:0 30px 70px -10px #000c}
+.card::before{content:"";position:absolute;inset:10px;border:1px solid #d8ab5599;border-radius:12px;pointer-events:none}
+.q{width:min(230px,60%);display:block;margin:0 auto 8px;filter:drop-shadow(0 0 18px #f2b63244);transition:filter .6s}
+.win .q{filter:drop-shadow(0 0 34px #f2b632cc);animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.04)}}
+.ar{font:700 clamp(30px,8vw,42px)/1.2 "Reem Kufi",sans-serif;color:var(--gold);margin:6px 0 0}
+h1,h2{font:400 clamp(28px,6.5vw,38px)/1.1 Marcellus,serif;margin:4px 0 12px;text-wrap:balance}
+p{margin:0 0 18px;color:#f1e2cc}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 34px;border-radius:99px;background:var(--gold);color:#2a1408;font-weight:700;font-size:18px;box-shadow:0 6px 0 #8a6420;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #8a6420}
+.step{font-size:14px;color:var(--gold);margin-bottom:6px}
+.dots{display:flex;gap:8px;justify-content:center;margin:0 0 14px}
+.dots i{width:34px;height:6px;border-radius:6px;background:#ffffff30}
+.dots i.on{background:var(--gold)}
+.qt{font:400 clamp(22px,5.4vw,28px)/1.25 Marcellus,serif;margin:0 0 6px;text-wrap:balance}
+.qa{font:600 18px/1.4 "Reem Kufi",sans-serif;color:#f6d690;direction:rtl;margin:0 0 20px}
+.opts{display:grid;gap:12px;text-align:left}
+.opt{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 16px;border-radius:14px;background:var(--paper);color:var(--ink);font-size:18px;font-weight:600;transition:transform .15s,background .3s,color .3s;box-shadow:0 4px 0 #00000040}
+.opt b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:400 17px Marcellus,serif}
+.opt:not(:disabled):active{transform:scale(.98)}
+.opt.ok{background:var(--ok);color:#fff}
+.opt.bad{background:var(--bad);color:#fff;animation:shake .4s}
+.opt.dim{opacity:.45}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{min-height:28px;margin:16px 0 4px;font-weight:700;font-size:18px}
+.score{font:400 clamp(64px,18vw,96px)/1 Marcellus,serif;color:var(--gold);margin:4px 0}
+.score small{font-size:.4em;color:#f1e2cc}
+.gift{margin:16px auto 18px;padding:16px;border-radius:14px;background:var(--paper);color:var(--ink);max-width:420px}
+.gift .ar{font-size:34px;color:var(--bad);margin:0}
+.gift strong{display:block;font:400 24px/1.2 Marcellus,serif;margin:2px 0 6px}
+.proof{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;font-size:15px;color:#f1e2cc;margin-bottom:6px}
+.proof span{background:#00000040;border:1px solid #ffffff22;border-radius:99px;padding:6px 14px;white-space:nowrap}
+.proof b{color:var(--gold);letter-spacing:.08em}
+.hide{display:none}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:9}
+.pop{animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<main class="card" id="card">
+  <div id="qbox"></div>
+
+  <section id="s0">
+    <p class="ar">اختبار اليمن</p>
+    <h1>Kuis Yaman</h1>
+    <p>Dua pertanyaan tentang apa yang kamu lihat di buku kami. Jawab keduanya dengan benar untuk memenangkan <b>hadiah</b> (هدية)!</p>
+    <button class="btn" id="start">Mulai kuis</button>
+  </section>
+
+  <section id="s1" class="hide">
+    <div class="dots"><i></i><i></i></div>
+    <div class="step" id="step"></div>
+    <p class="qt" id="qt"></p>
+    <p class="qa" id="qa"></p>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb"></div>
+  </section>
+
+  <section id="s2" class="hide">
+    <div class="score pop" id="score"></div>
+    <h2 id="rt"></h2>
+    <div id="giftbox"></div>
+    <div class="proof"><span>Kode <b id="code"></b></span><span id="clock"></span></div>
+    <p style="font-size:15px;margin:10px 0 0">Tunjukkan layar ini kepada tim kami di booth Yaman.</p>
+  </section>
+</main>
+
+<script>
+{
+/* ---- edit the questions here: c = index of the correct answer ---- */
+const QS=[
+ {q:'Di pulau Yaman manakah Pohon Darah Naga tumbuh?',ar:'أين تنمو شجرة دم الأخوين؟',a:['Socotra','Kamaran','Perim','Hanish'],c:0},
+ {q:'Pelabuhan Yaman manakah yang namanya menjadi nama kopi terkenal?',ar:'أي ميناء يمني أعطى اسمه لقهوة مشهورة؟',a:['Mocha','Aden','Hodeidah','Al-Mukalla'],c:0}];
+
+const $=id=>document.getElementById(id);
+const GL=['#c8203a','#2350c8','#f2b632','#1f9a6a','#27a6b8','#e0602a'];
+const sec=(r1,r2,a1,a2)=>{const p=(r,a)=>[100+r*Math.cos(a),100-r*Math.sin(a)].map(v=>v.toFixed(1)).join(' ');return `M${p(r1,a1)}L${p(r2,a1)}A${r2} ${r2} 0 0 0 ${p(r2,a2)}L${p(r1,a2)}A${r1} ${r1} 0 0 1 ${p(r1,a1)}Z`};
+let d='';[[0,22,1],[22,48,6],[48,72,10],[72,94,14]].forEach(([a,b,n],ri)=>{for(let i=0;i<n;i++)d+=`<path d="${sec(a,b,Math.PI*i/n,Math.PI*(i+1)/n)}" fill="${GL[(i*2+ri*3)%6]}" stroke="#f3e2b8" stroke-width="3.4"/>`});
+$('qbox').innerHTML=`<svg class="q" id="logo" viewBox="0 0 200 106" aria-hidden="true">${d}<path d="M2 100A98 98 0 0 1 198 100" fill="none" stroke="#f3e2b8" stroke-width="6"/><line x1="0" y1="102" x2="200" y2="102" stroke="#f3e2b8" stroke-width="6"/></svg>`;
+
+let qi=0,score=0,order=[];
+const store={get(){try{return JSON.parse(localStorage.getItem('yquiz'))}catch(e){return null}},set(v){try{localStorage.setItem('yquiz',JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem('yquiz')}catch(e){}}};
+const show=n=>['s0','s1','s2'].forEach((s,i)=>$(s).classList.toggle('hide',i!==n));
+
+function ask(){const Q=QS[qi];order=Q.a.map((_,i)=>i).sort(()=>Math.random()-.5);
+  $('step').textContent=`Pertanyaan ${qi+1} dari ${QS.length}`;
+  document.querySelectorAll('.dots i').forEach((e,i)=>e.classList.toggle('on',i<=qi));
+  $('qt').textContent=Q.q;$('qa').textContent=Q.ar;$('fb').textContent='';
+  $('opts').innerHTML=order.map((o,k)=>`<button class="opt" data-o="${o}"><b style="background:${GL[[1,0,3,5][k]]}">${'ABCD'[k]}</b><span></span></button>`).join('');
+  $('opts').querySelectorAll('.opt span').forEach((s,k)=>s.textContent=Q.a[order[k]])}
+
+$('opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const Q=QS[qi],pick=+b.dataset.o,right=pick===Q.c;
+  if(right)score++;
+  $('opts').querySelectorAll('.opt').forEach(x=>{x.disabled=true;const o=+x.dataset.o;if(o===Q.c)x.classList.add('ok');else if(x===b)x.classList.add('bad');else x.classList.add('dim')});
+  $('fb').textContent=right?'Benar! أحسنت':'Kurang tepat. Jawabannya adalah '+Q.a[Q.c]+'.';
+  setTimeout(()=>{qi++;if(qi<QS.length)ask();else finish()},1500)};
+
+function finish(){const r={score,code:Math.random().toString(36).slice(2,6).toUpperCase(),t:Date.now()};store.set(r);result(r)}
+function result(r){show(2);const win=r.score===QS.length;$('card').classList.toggle('win',win);
+  $('score').innerHTML=`${r.score}<small> / ${QS.length}</small>`;
+  $('rt').textContent=win?'Mabrook! مبروك':r.score?'Hampir saja!':'Terima kasih sudah bermain!';
+  $('giftbox').innerHTML=win?`<div class="gift pop"><p class="ar">هدية</p><strong>Kamu memenangkan hadiah!</strong>Sebuah hadiah kecil dari Yaman menunggumu di booth kami.</div>`:`<p>Terima kasih telah mengunjungi booth Yaman. شكراً لزيارتكم</p>`;
+  $('code').textContent=r.code;if(win)confetti()}
+const tick=()=>{$('clock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})};tick();setInterval(tick,1000);
+
+$('start').onclick=()=>{qi=0;score=0;show(1);ask()};
+
+/* one try per device; staff hold the window logo for 2 s to reset for the next guest */
+const saved=store.get();if(saved)result(saved);
+let hold;const logo=$('logo');
+logo.addEventListener('pointerdown',()=>{hold=setTimeout(()=>{store.clear();$('card').classList.remove('win');show(0)},2000)});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>logo.addEventListener(ev,()=>clearTimeout(hold)));
+logo.addEventListener('contextmenu',e=>e.preventDefault());
+
+/* glass confetti */
+function confetti(){const c=$('fx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const P=[...Array(160)].map(()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.6,s:6+Math.random()*9,v:2+Math.random()*3,w:Math.random()*6,r:Math.random()*6,col:GL[Math.random()*6|0]}));
+  let n=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.v;p.w+=.05;p.r+=.08;const px=p.x+Math.sin(p.w)*20;x.save();x.translate(px,p.y);x.rotate(p.r);x.fillStyle=p.col;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});
+    if(++n<260)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
+
+
+}
+</script>
+</body>
+</html>

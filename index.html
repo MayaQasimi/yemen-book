@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -74,10 +74,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <footer id="bot">
   <div id="bar"><i></i></div>
-  <button class="nb" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <nav id="chips" aria-label="Chapters"></nav>
-  <button id="fs" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-  <button class="nb" id="next" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="nb" id="prev" aria-label="Halaman sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <nav id="chips" aria-label="Bab"></nav>
+  <button id="fs" aria-label="Layar penuh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button class="nb" id="next" aria-label="Halaman berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
 </footer>
 
 <style>
@@ -167,53 +167,53 @@ const mini=()=>qam('#b8862f').replace('class="q"','');
 
 /* ---------- content ---------- */
 const CH=[
- {n:'Welcome',ar:'أهلاً'},
- {n:'Socotra',ar:'سقطرى',t:'Socotra',sub:'The island from another planet'},
- {n:'Heritage',ar:'حضارة وعمارة',t:'Ancient Kingdoms & Architecture'},
- {n:'Traditions',ar:'عادات وتقاليد',t:'Traditions & Daily Life'},
- {n:'Coffee',ar:'البن اليمني',t:'Yemeni Coffee'}];
+ {n:'Selamat Datang',ar:'أهلاً'},
+ {n:'Socotra',ar:'سقطرى',t:'Socotra'},
+ {n:'Warisan',ar:'حضارة وعمارة',t:'Kerajaan Kuno & Arsitektur'},
+ {n:'Tradisi',ar:'عادات وتقاليد',t:'Tradisi & Kehidupan Sehari-hari'},
+ {n:'Kopi',ar:'البن اليمني',t:'Kopi Yaman'}];
 const S=[
  {k:'intro',ch:0},
- {k:'chap',ch:1,img:'f11',ar:'سقطرى',p:'Cut off from the mainland for millions of years, Socotra grew a world of its own: trees shaped like umbrellas, bottle-shaped trunks, and seas of impossible blue.'},
- {k:'item',ch:1,img:'f17',t:'Socotra Island',ar:'جزيرة سقطرى',p:['Socotra lies in the Arabian Sea, between the Horn of Africa and the Arabian Peninsula. Long isolation made it one of the most unusual places on Earth: about a third of its plant species grow nowhere else.','UNESCO listed the archipelago as a World Heritage Site in 2008.']},
- {k:'item',ch:1,img:'f00',t:"Dragon's Blood Tree",ar:'شجرة دم الأخوين',inset:'f07',p:["Socotra's most famous resident. Its dense umbrella crown catches mist and shades the ground, helping it survive the dry climate.","When the bark is cut, the tree releases a deep red resin. For centuries it was traded as a dye, a varnish and a traditional medicine."]},
- {k:'item',ch:1,img:'f01',t:'Desert Rose',ar:'وردة الصحراء',p:['The Socotran desert rose stores water in its thick, bottle-shaped trunk to survive long dry seasons.','In bloom, bright pink flowers appear on its bare branches, often growing straight out of the rocks.']},
- {k:'item',ch:1,img:'f06',t:'Canyons & Lagoons',ar:'أودية سقطرى',p:['Over thousands of years, water has carved deep canyons into Socotra’s pale limestone. Many hold clear turquoise pools of fresh water, perfect for a cool swim on a hot day.','Along the coast, white sand dunes meet lagoons and bays where dolphins are often seen.']},
- {k:'gal',ch:1,img:'f13',imgs:['f14','f08','f07'],note:'Socotra in pictures'},
- {k:'chap',ch:2,img:'f03',ar:'حضارة وعمارة',p:'Yemen was home to the kingdoms of Saba, Ma’in, Qataban, Hadramawt and Himyar, and its builders raised towers of mud and stone that still stand today.'},
- {k:'item',ch:2,img:'f12',t:'Throne of Bilqis',ar:'عرش بلقيس',p:['Near Marib stand the stone pillars of an ancient Sabaean temple dedicated to the moon god Almaqah. Local tradition links it to Bilqis, the Queen of Sheba.','Marib was the capital of the Kingdom of Saba and famous for its Great Dam, an engineering wonder of the ancient world.']},
- {k:'item',ch:2,img:'f02',t:'Musnad Script',ar:'خط المسند',inset:'f10',p:['Al-Musnad is the ancient South Arabian alphabet, carved into stone by the kingdoms of Yemen for more than a thousand years.','It has 29 letters and was usually written from right to left. Inscriptions in Musnad tell us about the kings, temples, trade and daily life of ancient Yemen.']},
- {k:'item',ch:2,img:'f15',t:'Shibam, Hadramawt',ar:'شبام حضرموت',p:['Called the "Manhattan of the Desert", Shibam is a walled city of mud-brick tower houses, many of them five to eleven storeys tall. Most of the towers date from the 16th century.','It is one of the oldest examples of a city built upward, and a UNESCO World Heritage Site since 1982.']},
- {k:'item',ch:2,img:'f16',t:'Dar al-Hajar',ar:'دار الحجر',p:['The Rock Palace rises from a stone pinnacle in Wadi Dhahr, near Sana’a. The building we see today was built in the 1930s as a summer residence for Imam Yahya, on the site of a much older structure.','It has become one of the best-known symbols of Yemen.']},
- {k:'item',ch:2,img:'f05',t:"The Sultan's Palace, Al-Mukalla",ar:'قصر السلطان، المكلا',p:['Facing the sea in the port city of Al-Mukalla, Hadramawt, this white palace was a residence of the Qu’aiti sultans. Today it serves as a museum.']},
- {k:'item',ch:2,img:'u6',t:'Qamariyat',ar:'القمريات',p:['Qamariyat are colorful decorative windows commonly found in traditional Yemeni architecture. They are made using colored glass arranged in beautiful geometric and floral patterns.','They allow natural light into homes while maintaining privacy.']},
- {k:'chap',ch:3,art:1,ar:'عادات وتقاليد',p:'What Yemenis wear, cook with and keep at home carries the story of each region, passed down from one generation to the next.'},
- {k:'item',ch:3,img:'u8',t:'Jambiya',ar:'الجنبية',p:["The Jambiya is a traditional curved dagger worn by Yemeni men, especially in northern Yemen. It has a distinctive curved blade, a decorated handle, and a traditional belt.","Its design and decorations can reflect the owner's region, heritage, and social status."]},
- {k:'item',ch:3,img:'u7',t:'Futa',ar:'الفوطة',p:['The Futa is a traditional piece of fabric worn around the waist by Yemeni men. It comes in different colors and patterns and is especially common in southern Yemen and coastal areas.','It is worn for everyday activities and traditional occasions.']},
- {k:'item',ch:3,img:'u4',t:"Women's Head Coverings",ar:'أغطية الرأس النسائية',p:["Traditional Yemeni women's head coverings come in different styles and fabrics.","Some are decorated with embroidery and colorful patterns, complementing traditional dresses."]},
- {k:'item',ch:3,img:'u3',t:'The Kohl Container',ar:'المكحلة',p:['A traditional container used to store kohl, which women applied to their eyes as part of their beauty routine.','Some antique containers were made of silver and featured delicate handmade decoration.']},
- {k:'item',ch:3,img:'u5',t:'Yemeni Pottery',ar:'الفخار اليمني',p:['Traditional Yemeni pottery is handmade using clay and natural materials. Water jugs, bowls, and storage vessels have been used in daily life for generations.','Their shapes and decorations vary across different regions.']},
- {k:'item',ch:3,img:'u2',t:'The Mihras',ar:'المهراس',p:['The Mihras is a traditional Yemeni grinding tool used to crush and grind ingredients such as spices, herbs, and coffee. It is usually made of stone or metal and consists of a deep container and a heavy pestle.','It represents traditional Yemeni cooking practices and handmade kitchen tools.']},
- {k:'item',ch:4,img:'u1',t:'Yemeni Coffee',ar:'البن اليمني',p:["Yemen is one of the most historically important countries in the world of coffee. Yemeni coffee is famous for its unique flavor and traditional cultivation methods.","Coffee has been grown in Yemen's mountainous regions for centuries, and the port of Mocha became an important center of the international coffee trade."]},
+ {k:'chap',ch:1,img:'f11',ar:'سقطرى',p:'Terpisah dari daratan selama jutaan tahun, Socotra menumbuhkan dunianya sendiri: pohon berbentuk payung, batang seperti botol, dan laut biru yang menakjubkan.'},
+ {k:'item',ch:1,img:'f17',t:'Pulau Socotra',ar:'جزيرة سقطرى',p:['Socotra terletak di Laut Arab, di antara Tanduk Afrika dan Jazirah Arab. Keterisolasiannya yang panjang menjadikannya salah satu tempat paling unik di Bumi: sekitar sepertiga spesies tumbuhannya tidak tumbuh di tempat lain.','UNESCO menetapkan kepulauan ini sebagai Situs Warisan Dunia pada tahun 2008.']},
+ {k:'item',ch:1,img:'f00',t:'Pohon Darah Naga',ar:'شجرة دم الأخوين',inset:'f07',p:['Penghuni Socotra yang paling terkenal. Tajuknya yang rimbun berbentuk payung menangkap kabut dan meneduhi tanah, membantunya bertahan di iklim yang kering.','Saat kulit batangnya dilukai, pohon ini mengeluarkan getah berwarna merah tua. Selama berabad-abad, getah ini diperdagangkan sebagai pewarna, pernis, dan obat tradisional.']},
+ {k:'item',ch:1,img:'f01',t:'Mawar Gurun',ar:'وردة الصحراء',p:['Mawar gurun Socotra menyimpan air di batangnya yang tebal berbentuk botol untuk bertahan melewati musim kemarau yang panjang.','Saat berbunga, bunga-bunga merah muda cerah muncul di cabang-cabangnya yang gundul, sering kali tumbuh langsung dari bebatuan.']},
+ {k:'item',ch:1,img:'f06',t:'Ngarai & Laguna',ar:'أودية سقطرى',p:['Selama ribuan tahun, air mengukir ngarai-ngarai dalam di batu kapur Socotra yang pucat. Banyak di antaranya menyimpan kolam air tawar berwarna toska yang jernih, cocok untuk berenang di hari yang panas.','Di sepanjang pantai, bukit pasir putih bertemu laguna dan teluk tempat lumba-lumba sering terlihat.']},
+ {k:'gal',ch:1,img:'f13',imgs:['f14','f08','f07'],note:'Socotra dalam gambar'},
+ {k:'chap',ch:2,img:'f03',ar:'حضارة وعمارة',p:'Yaman adalah rumah bagi kerajaan Saba, Ma’in, Qataban, Hadramaut, dan Himyar. Para pembangunnya mendirikan menara dari lumpur dan batu yang masih berdiri hingga kini.'},
+ {k:'item',ch:2,img:'f12',t:'Singgasana Bilqis',ar:'عرش بلقيس',p:['Di dekat Marib berdiri pilar-pilar batu dari sebuah kuil kuno Kerajaan Saba yang dipersembahkan untuk dewa bulan Almaqah. Tradisi setempat mengaitkannya dengan Bilqis, Ratu Saba.','Marib adalah ibu kota Kerajaan Saba dan terkenal dengan Bendungan Besarnya, sebuah keajaiban teknik di dunia kuno.']},
+ {k:'item',ch:2,img:'f02',t:'Aksara Musnad',ar:'خط المسند',inset:'f10',p:['Al-Musnad adalah aksara Arab Selatan kuno yang dipahat pada batu oleh kerajaan-kerajaan Yaman selama lebih dari seribu tahun.','Aksara ini memiliki 29 huruf dan biasanya ditulis dari kanan ke kiri. Prasasti Musnad bercerita tentang raja, kuil, perdagangan, dan kehidupan sehari-hari di Yaman kuno.']},
+ {k:'item',ch:2,img:'f15',t:'Shibam, Hadramaut',ar:'شبام حضرموت',p:['Dijuluki "Manhattan di Tengah Gurun", Shibam adalah kota bertembok dengan rumah-rumah menara dari bata lumpur, banyak yang setinggi lima hingga sebelas lantai. Sebagian besar menaranya berasal dari abad ke-16.','Kota ini adalah salah satu contoh tertua kota yang dibangun ke atas, dan menjadi Situs Warisan Dunia UNESCO sejak 1982.']},
+ {k:'item',ch:2,img:'f16',t:'Dar al-Hajar',ar:'دار الحجر',p:['Istana Batu ini menjulang di atas puncak batu di Wadi Dhahr, dekat Sana’a. Bangunan yang kita lihat sekarang dibangun pada tahun 1930-an sebagai kediaman musim panas Imam Yahya, di atas lokasi bangunan yang jauh lebih tua.','Istana ini telah menjadi salah satu simbol Yaman yang paling terkenal.']},
+ {k:'item',ch:2,img:'f05',t:'Istana Sultan, Al-Mukalla',ar:'قصر السلطان، المكلا',p:['Menghadap laut di kota pelabuhan Al-Mukalla, Hadramaut, istana putih ini pernah menjadi kediaman para sultan Qu’aiti. Kini istana ini berfungsi sebagai museum.']},
+ {k:'item',ch:2,img:'u6',t:'Qamariyat',ar:'القمريات',p:['Qamariyat adalah jendela hias berwarna-warni yang banyak ditemukan pada arsitektur tradisional Yaman. Jendela ini dibuat dari kaca berwarna yang disusun dalam pola geometris dan bunga yang indah.','Qamariyat memasukkan cahaya alami ke dalam rumah sambil tetap menjaga privasi.']},
+ {k:'chap',ch:3,art:1,ar:'عادات وتقاليد',p:'Apa yang dikenakan, dipakai untuk memasak, dan disimpan di rumah oleh orang Yaman membawa kisah setiap daerah, diwariskan dari generasi ke generasi.'},
+ {k:'item',ch:3,img:'u8',t:'Jambiya',ar:'الجنبية',p:['Jambiya adalah belati melengkung tradisional yang dikenakan oleh pria Yaman, terutama di Yaman utara. Jambiya memiliki bilah melengkung yang khas, gagang berhias, dan sabuk tradisional.','Desain dan hiasannya dapat mencerminkan daerah asal, warisan, dan status sosial pemiliknya.']},
+ {k:'item',ch:3,img:'u7',t:'Futa',ar:'الفوطة',p:['Futa adalah kain tradisional yang dililitkan di pinggang oleh pria Yaman. Futa hadir dalam berbagai warna dan motif, dan sangat umum di Yaman selatan serta daerah pesisir.','Futa dikenakan untuk kegiatan sehari-hari maupun acara adat.']},
+ {k:'item',ch:3,img:'u4',t:'Penutup Kepala Wanita',ar:'أغطية الرأس النسائية',p:['Penutup kepala tradisional wanita Yaman hadir dalam berbagai gaya dan bahan.','Sebagian dihiasi bordir dan motif berwarna-warni yang serasi dengan busana tradisional.']},
+ {k:'item',ch:3,img:'u3',t:'Wadah Celak',ar:'المكحلة',p:['Wadah tradisional untuk menyimpan celak, yang dioleskan wanita pada mata sebagai bagian dari rutinitas kecantikan mereka.','Beberapa wadah antik terbuat dari perak dan dihiasi ukiran tangan yang halus.']},
+ {k:'item',ch:3,img:'u5',t:'Gerabah Yaman',ar:'الفخار اليمني',p:['Gerabah tradisional Yaman dibuat dengan tangan menggunakan tanah liat dan bahan alami. Kendi air, mangkuk, dan wadah penyimpanan telah digunakan dalam kehidupan sehari-hari selama beberapa generasi.','Bentuk dan hiasannya berbeda-beda di setiap daerah.']},
+ {k:'item',ch:3,img:'u2',t:'Mihras',ar:'المهراس',p:['Mihras adalah alat penumbuk tradisional Yaman untuk menghancurkan dan menggiling bahan seperti rempah-rempah, herba, dan kopi. Biasanya terbuat dari batu atau logam, terdiri dari wadah yang dalam dan alu yang berat.','Mihras mencerminkan tradisi memasak Yaman dan peralatan dapur buatan tangan.']},
+ {k:'item',ch:4,img:'u1',t:'Kopi Yaman',ar:'البن اليمني',p:['Yaman adalah salah satu negara paling penting dalam sejarah kopi. Kopi Yaman terkenal dengan cita rasanya yang unik dan cara budidayanya yang tradisional.','Kopi telah ditanam di daerah pegunungan Yaman selama berabad-abad, dan pelabuhan Mocha menjadi pusat penting perdagangan kopi internasional.']},
  {k:'end',ch:4,img:'f04'}];
 const chStart=CH.map((_,c)=>S.findIndex(s=>s.ch===c)+1);
 
 /* ---------- page builders ---------- */
 const im=k=>`<img src="${IMG[k]||''}" alt="" draggable="false">`;
-const orn=s=>`<div class="orn">${mini()}<span>${s.ch?'Chapter '+['','one','two','three','four'][s.ch]+' · '+CH[s.ch].n:'Yemen'}</span></div>`;
+const orn=s=>`<div class="orn">${mini()}<span>${s.ch?'Bab '+['','satu','dua','tiga','empat'][s.ch]+' · '+CH[s.ch].n:'Yaman'}</span></div>`;
 const tri='<div class="tri"></div>';
 const pn=n=>n?`<div class="pn">${n}</div>`:'';
-const cover=()=>`<div class="pg cover"><div class="leafy"></div>${qam()}<p class="ar">اليمن</p><h1>Discover Yemen</h1><div class="sub">UII International Day · Yemen Booth</div><div class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Swipe or tap to open</div><div class="flag"><i style="background:#ce1126"></i><i style="background:#fff"></i><i style="background:#111"></i></div></div>`;
-const backc=()=>`<div class="pg cover"><div class="leafy"></div>${qam()}<p class="ar" style="font-size:13cqw">اليمن السعيد</p><h1 style="font-size:6.4cqw">Arabia Felix · Happy Yemen</h1><div class="sub">Thank you for visiting our booth</div><div class="flag"><i style="background:#ce1126"></i><i style="background:#fff"></i><i style="background:#111"></i></div></div>`;
+const cover=()=>`<div class="pg cover"><div class="leafy"></div>${qam()}<p class="ar">اليمن</p><h1>Jelajahi Yaman</h1><div class="sub">International Day UII · Booth Yaman</div><div class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Geser atau ketuk untuk membuka</div><div class="flag"><i style="background:#ce1126"></i><i style="background:#fff"></i><i style="background:#111"></i></div></div>`;
+const backc=()=>`<div class="pg cover"><div class="leafy"></div>${qam()}<p class="ar" style="font-size:13cqw">اليمن السعيد</p><h1 style="font-size:6.4cqw">Arabia Felix · Yaman yang Bahagia</h1><div class="sub">Terima kasih telah mengunjungi booth kami</div><div class="flag"><i style="background:#ce1126"></i><i style="background:#fff"></i><i style="background:#111"></i></div></div>`;
 const photo=s=>`<div class="pg photo">${im(s.img)}${s.t?`<div class="cap"><b>${s.t}</b><span>${s.ar}</span></div>`:''}</div>`;
 const body=s=>s.p.map(x=>`<p>${x}</p>`).join('');
 const itemTxt=(s,n)=>`<div class="pg txt">${orn(s)}<h2>${s.t}</h2><p class="ar">${s.ar}</p>${tri}${body(s)}${s.inset?`<div class="inset">${im(s.inset)}</div>`:''}${pn(n)}</div>`;
-const chapTxt=s=>`<div class="pg chap">${qam()}<div class="num">Chapter ${['','one','two','three','four'][s.ch]}</div><h2>${CH[s.ch].t}</h2><p class="ar">${s.ar}</p><p>${s.p}</p></div>`;
+const chapTxt=s=>`<div class="pg chap">${qam()}<div class="num">Bab ${['','satu','dua','tiga','empat'][s.ch]}</div><h2>${CH[s.ch].t}</h2><p class="ar">${s.ar}</p><p>${s.p}</p></div>`;
 const art=()=>`<div class="pg artpage">${qam('#f3e2b8',200,true)}</div>`;
-const introL=n=>`<div class="pg txt">${orn({ch:0})}<h2>Ahlan wa sahlan!</h2><p class="ar">أهلاً وسهلاً</p>${tri}<p>Welcome to Yemen, the land the Romans called <i>Arabia Felix</i>, "Happy Arabia".</p><p>Home of the Queen of Sheba, of skyscrapers built from mud, of an island that looks like another planet, and the birthplace of the coffee trade.</p><p>Turn the pages, explore, and then test yourself in our quiz!</p>${pn(n)}</div>`;
-const tocP=n=>`<div class="pg txt"><div class="orn">${mini()}<span>Contents</span></div><h2>Inside this book</h2><p class="ar">المحتويات</p><ul class="toc">${CH.slice(1).map((c,i)=>`<li data-go="${chStart[i+1]}"><b>${['I','II','III','IV'][i]}</b><span>${c.t}</span><em>${c.ar}</em></li>`).join('')}</ul>${pn(n)}</div>`;
+const introL=n=>`<div class="pg txt">${orn({ch:0})}<h2>Ahlan wa sahlan!</h2><p class="ar">أهلاً وسهلاً</p>${tri}<p>Selamat datang di Yaman, negeri yang oleh bangsa Romawi disebut <i>Arabia Felix</i>, "Arab yang Bahagia".</p><p>Negeri Ratu Saba, gedung pencakar langit dari lumpur, pulau yang tampak seperti planet lain, dan tempat lahirnya perdagangan kopi.</p><p>Balik halamannya, jelajahi, lalu uji pengetahuanmu dalam kuis kami!</p>${pn(n)}</div>`;
+const tocP=n=>`<div class="pg txt"><div class="orn">${mini()}<span>Daftar Isi</span></div><h2>Isi buku ini</h2><p class="ar">المحتويات</p><ul class="toc">${CH.slice(1).map((c,i)=>`<li data-go="${chStart[i+1]}"><b>${['I','II','III','IV'][i]}</b><span>${c.t}</span><em>${c.ar}</em></li>`).join('')}</ul>${pn(n)}</div>`;
 const galR=s=>`<div class="pg gal">${s.imgs.map((k,i)=>`<div>${im(k)}${i==0?`<div class="note">${s.note}</div>`:''}</div>`).join('')}</div>`;
-const endR=n=>`<div class="pg chap">${qam()}<div class="num">Shukran · شكراً</div><h2>Now, take the quiz!</h2><p class="ar">هل أنت مستعد للاختبار؟</p><p>How much do you remember about Yemen? Ask a member of our team for the quiz and see how many you get right.</p></div>`;
+const endR=n=>`<div class="pg chap">${qam()}<div class="num">Syukran · Terima kasih · شكراً</div><h2>Sekarang, ikuti kuisnya!</h2><p class="ar">هل أنت مستعد للاختبار؟</p><p>Seberapa banyak yang kamu ingat tentang Yaman? Minta kuisnya kepada tim kami dan lihat berapa jawaban yang benar.</p></div>`;
 
 function spreadPages(){const P=[cover()];let n=1;
   S.forEach(s=>{
@@ -227,7 +227,7 @@ function spreadPages(){const P=[cover()];let n=1;
 const combo=(s,inner)=>`<div class="pg combo"><div class="top">${im(s.img)}</div>${inner}</div>`;
 function singlePages(){const P=[cover()];
   S.forEach((s,i)=>{
-    if(s.k=='intro')P.push(tocP(0).replace('<h2>Inside this book</h2><p class="ar">المحتويات</p>','<h2>Ahlan wa sahlan!</h2><p class="ar">أهلاً وسهلاً</p><p style="font-size:4.4cqw;margin-top:3cqw">Welcome to Yemen, <i>Arabia Felix</i>. Swipe through the chapters, then take our quiz!</p>'));
+    if(s.k=='intro')P.push(tocP(0).replace('<h2>Isi buku ini</h2><p class="ar">المحتويات</p>','<h2>Ahlan wa sahlan!</h2><p class="ar">أهلاً وسهلاً</p><p style="font-size:4.4cqw;margin-top:3cqw">Selamat datang di Yaman, <i>Arabia Felix</i>. Geser untuk menjelajahi setiap bab, lalu ikuti kuis kami!</p>'));
     else if(s.k=='chap')P.push(s.art?chapTxt(s):chapTxt(s).replace('<div class="pg chap">',`<div class="pg chap withimg"><img class="bg" src="${IMG[s.img]}" alt="">`));
     else if(s.k=='item')P.push(combo(s,itemTxt(s,0).replace('<div class="pg txt">','<div class="txt pg" style="position:relative">')));
     else if(s.k=='gal')P.push(galR({...s,imgs:[s.img,...s.imgs.slice(0,2)]}));
@@ -294,10 +294,12 @@ $('chips').onclick=e=>{const b=e.target.closest('.chip');if(b){go(chStart[+b.dat
 $('fs').onclick=()=>{try{const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen())?.catch?.(()=>{})}catch(e){}};
 
 /* ---------- booth mode: return to cover after 2 idle minutes ---------- */
-let idle;function poke(){clearTimeout(idle);idle=setTimeout(()=>{if(f>0){go(0)}},120000)}
+let idle;function poke(){clearTimeout(idle);idle=setTimeout(()=>{if(f>0)go(0)},120000)}
 poke();
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layout,120)});
 layout();
+
+
 }
 </script>
 </body>
